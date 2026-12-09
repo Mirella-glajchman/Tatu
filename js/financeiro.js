@@ -429,7 +429,7 @@
       if (!arq) return;
       arq.arrayBuffer().then(function (buf) {
         var texto = new TextDecoder('utf-8').decode(buf);
-        if (texto.indexOf('�') >= 0) texto = new TextDecoder('windows-1252').decode(buf); // CSV antigo do Excel
+        if (texto.indexOf('\uFFFD') >= 0) texto = new TextDecoder('windows-1252').decode(buf); // CSV antigo do Excel
         analisar(texto);
       });
     };
