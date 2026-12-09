@@ -9,10 +9,10 @@
   'use strict';
 
   var CHAVE = 'tatu:dados:v1';
-  var COLECOES = ['empreendimentos', 'licencas', 'condicionantes'];
+  var COLECOES = ['empreendimentos', 'licencas', 'condicionantes', 'contratos', 'medicoes'];
 
   function vazio() {
-    return { versao: 1, config: {}, empreendimentos: [], licencas: [], condicionantes: [] };
+    return { versao: 1, config: {}, empreendimentos: [], licencas: [], condicionantes: [], contratos: [], medicoes: [] };
   }
 
   function carregar() {
@@ -76,16 +76,38 @@
     return item;
   }
 
-  /** Exclui o item e tudo o que depende dele (empreendimento -> licenças -> condicionantes). */
+  /** Exclui o item e tudo o que depende dele (empreendimento -> licenças/contratos -> condicionantes/medições). */
   function excluir(colecao, id) {
     if (colecao === 'empreendimentos') {
       listar('licencas', { empreendimentoId: id }).forEach(function (l) { excluir('licencas', l.id); });
+    }
+    if (colecao === 'empreendimentos') {
+      listar('contratos', { empreendimentoId: id }).forEach(function (c) { excluir('contratos', c.id); });
+    }
+    if (colecao === 'contratos') {
+      estado.medicoes = estado.medicoes.filter(function (m) { return m.contratoId !== id; });
+    }
+    if (colecao === 'licencas' || colecao === 'condicionantes') {
+      var campo = colecao === 'licencas' ? 'licencaId' : 'condicionanteId';
+      estado.contratos.forEach(function (c) { if (c[campo] === id) c[campo] = ''; });
     }
     if (colecao === 'licencas') {
       estado.condicionantes = estado.condicionantes.filter(function (c) { return c.licencaId !== id; });
     }
     estado[colecao] = estado[colecao].filter(function (x) { return x.id !== id; });
     gravar();
+  }
+
+  /** Salva vários itens de uma vez (usado na importação de planilhas). */
+  function salvarVarios(colecao, itens) {
+    var agora = new Date().toISOString();
+    itens.forEach(function (item) {
+      item.id = item.id || novoId();
+      item.criadoEm = agora;
+      estado[colecao].push(item);
+    });
+    gravar();
+    return itens.length;
   }
 
   function config() {
@@ -125,6 +147,7 @@
     listar: listar,
     obter: obter,
     salvar: salvar,
+    salvarVarios: salvarVarios,
     excluir: excluir,
     config: config,
     salvarConfig: salvarConfig,

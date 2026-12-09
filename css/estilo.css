@@ -109,3 +109,47 @@ dialog::backdrop { background: rgba(20, 30, 25, .45); }
   .ficha dd { margin-bottom: .5rem; }
   .sub { display: none; }
 }
+
+/* ---------- Financeiro ---------- */
+.abas { display: flex; gap: .3rem; border-bottom: 2px solid var(--borda); margin-bottom: 1.2rem; flex-wrap: wrap; }
+.abas a { padding: .6rem 1rem; text-decoration: none; color: var(--discreto); font-weight: 600; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+.abas a:hover { color: var(--verde); }
+.abas a.ativa { color: var(--verde-escuro); border-bottom-color: var(--verde); }
+.linha-botoes { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.indicadores-fin { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.indicadores-fin .indicador span { display: block; font-size: .85rem; }
+.indicadores-fin .indicador strong.valor-moeda { font-size: clamp(1.15rem, 2.2vw, 1.45rem); margin: .3rem 0; white-space: nowrap; }
+.indicadores-fin .indicador strong small { font-size: .8rem; font-weight: 500; color: var(--discreto); }
+.indicadores-fin .indicador small { color: var(--discreto); display: block; margin-top: .2rem; }
+.indicador.azul { border-left-color: var(--azul); }
+.indicador.verde { border-left-color: var(--verde); }
+.medidor { height: 8px; background: #eef0ee; border-radius: 99px; overflow: hidden; margin-top: .35rem; }
+.medidor i { display: block; height: 100%; background: var(--azul); border-radius: 99px; }
+.medidor.fino { height: 4px; max-width: 120px; margin-left: auto; }
+.barras { display: grid; gap: .8rem; }
+.barra-linha { display: grid; grid-template-columns: minmax(140px, 260px) 1fr; gap: 1rem; align-items: center; }
+.barra-nome { font-weight: 600; font-size: .92rem; }
+.barra-nome small { display: block; font-weight: 400; color: var(--discreto); }
+.trilho-duplo { height: 18px; background: transparent; }
+.b-contr { display: block; height: 18px; background: #b7d9c3; border-radius: 4px; overflow: hidden; }
+.b-med { display: block; height: 100%; background: var(--verde); }
+.barra-valores { font-size: .82rem; color: var(--discreto); margin-top: .25rem; }
+.legenda { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: .85rem; color: var(--discreto); margin-top: .9rem; }
+.legenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: .35rem; }
+.legenda i.b-contr { height: 12px; }
+table.numeros td, table.numeros th { text-align: right; white-space: nowrap; }
+table.numeros td.texto, table.numeros th.texto, table.numeros th:first-child, table.numeros td:first-child { text-align: left; white-space: normal; }
+table.numeros tr.detalhe td { text-align: left; border-bottom: 1px solid var(--borda); padding-top: 0; }
+tr.detalhe summary { cursor: pointer; color: var(--verde); font-size: .85rem; }
+tr.detalhe ul { margin: .4rem 0; padding-left: 1.2rem; font-size: .88rem; }
+table.numeros tr:has(+ tr.detalhe) td { border-bottom: none; }
+.negativo { color: var(--vermelho); font-weight: 600; }
+.nota { font-size: .85rem; margin: .8rem 0 0; }
+.passos { padding-left: 1.2rem; margin: 0 0 .8rem; }
+.passos li { margin-bottom: .3rem; }
+.modelo { background: #f2f5f2; border: 1px solid var(--borda); border-radius: 6px; padding: .6rem .8rem; overflow-x: auto; }
+.modelo code { font-size: .82rem; white-space: nowrap; }
+.formulario > .campo { margin-bottom: .8rem; }
+@media (max-width: 640px) {
+  .barra-linha { grid-template-columns: 1fr; gap: .3rem; }
+}

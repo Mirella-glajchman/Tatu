@@ -101,7 +101,7 @@
     campos.forEach(function (c) {
       var id = 'campo-' + c.nome;
       var req = c.obrigatorio ? ' required' : '';
-      html += '<label class="campo' + (c.largo ? ' largo' : '') + '" for="' + id + '"><span>' + esc(c.rotulo) +
+      html += '<label class="campo' + (c.largo ? ' largo' : '') + (c.classe ? ' ' + c.classe : '') + '" for="' + id + '"><span>' + esc(c.rotulo) +
         (c.obrigatorio ? ' *' : '') + '</span>';
       if (c.tipo === 'select') {
         html += '<select id="' + id + '" name="' + c.nome + '"' + req + '>' + c.opcoesHtml + '</select>';
@@ -109,7 +109,8 @@
         html += '<textarea id="' + id + '" name="' + c.nome + '" rows="3"' + req + '>' + esc(c.valor) + '</textarea>';
       } else {
         html += '<input id="' + id + '" name="' + c.nome + '" type="' + (c.tipo || 'text') + '" value="' +
-          esc(c.valor) + '"' + req + (c.lista ? ' list="' + c.lista + '"' : '') + '>';
+          esc(c.valor) + '"' + req + (c.lista ? ' list="' + c.lista + '"' : '') +
+          (c.decimal ? ' inputmode="decimal"' : '') + '>';
       }
       if (c.ajuda) html += '<small>' + esc(c.ajuda) + '</small>';
       html += '</label>';
@@ -544,21 +545,34 @@
     doc.getElementById('lista-responsaveis').innerHTML = opcoes(Object.keys(resp));
   }
 
+  var telas = {
+    painel: telaPainel, empreendimentos: telaEmpreendimentos, empreendimento: telaEmpreendimento,
+    licenca: telaLicenca, condicionantes: telaCondicionantes, configuracoes: telaConfiguracoes
+  };
+  var menuDe = { empreendimento: 'empreendimentos', licenca: 'empreendimentos' };
+
+  /** Permite que outros módulos (ex.: Financeiro) acrescentem telas. */
+  function registrarTela(nome, funcao, itemDoMenu) {
+    telas[nome] = funcao;
+    if (itemDoMenu) menuDe[nome] = itemDoMenu;
+  }
+
   function desenhar() {
     var partes = (location.hash || '#/painel').replace(/^#\//, '').split('/');
     var area = doc.getElementById('conteudo');
-    var telas = {
-      painel: telaPainel, empreendimentos: telaEmpreendimentos, empreendimento: telaEmpreendimento,
-      licenca: telaLicenca, condicionantes: telaCondicionantes, configuracoes: telaConfiguracoes
-    };
     var tela = telas[partes[0]] || telaPainel;
-    var menu = { empreendimento: 'empreendimentos', licenca: 'empreendimentos' }[partes[0]] || partes[0] || 'painel';
+    var menu = menuDe[partes[0]] || partes[0] || 'painel';
     doc.querySelectorAll('nav a').forEach(function (a) {
       a.classList.toggle('ativo', a.getAttribute('href') === '#/' + menu);
     });
     atualizarListas();
     tela(area, partes[1]);
   }
+
+  raiz.TatuApp = {
+    esc: esc, opcoes: opcoes, abrirFormulario: abrirFormulario, confirmar: confirmar, avisar: avisar,
+    desenhar: desenhar, registrarTela: registrarTela
+  };
 
   raiz.addEventListener('hashchange', function () { desenhar(); raiz.scrollTo(0, 0); });
   raiz.addEventListener('DOMContentLoaded', desenhar);

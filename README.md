@@ -14,6 +14,19 @@ Sistema para acompanhar **licenças ambientais, condicionantes, prazos e entrega
 - **Lista de condicionantes** com filtros por situação, empreendimento e responsável.
 - **Cópia de segurança**: baixar e restaurar todos os dados em um arquivo.
 
+### Financeiro do meio ambiente (versão 0.2)
+
+Não repete o orçamento geral da empresa (que fica no app de Orçamento). Aqui ficam só os custos ambientais:
+
+- **Contratos e medições**: fornecedor, programa, fase (LP, LI, LO, obra, pós-obra), unidade, quantidade, valor;
+  ligação opcional à licença ou condicionante atendida; medições com situação (em análise, aprovada, paga) e saldo a medir.
+- **Gasto por programa e por fase**: contratado × medido.
+- **Indicadores de custo**: R$/campanha, R$/ha, R$/m², R$/mês… por programa, com média ponderada, média, mínimo e máximo,
+  para orientar novas contratações.
+- **Custo ambiental sobre VGV e CFF**: por empreendimento, % do VGV, % do CFF caucionado e, se informado,
+  % do CFF desembolsado; custo por m².
+- **Importação de planilha** (CSV ou células coladas do Excel) de contratos e de medições.
+
 ## Como abrir
 
 Basta abrir o arquivo `index.html` no navegador. Não precisa instalar nada.
@@ -29,4 +42,5 @@ Basta abrir o arquivo `index.html` no navegador. Não precisa instalar nada.
 - `js/dados.js`: único lugar que sabe onde os dados ficam. Para trocar o `localStorage` por uma API
   (ou pela plataforma Urbiverso), reescreva só este arquivo mantendo as mesmas funções.
 - `js/app.js`: telas. `js/exemplo.js`: dados fictícios.
+- `js/financeiro-regras.js` (cálculos, testados) e `js/financeiro.js` (telas) formam o módulo Financeiro.
 - Testes: `npm test` (precisa do Node 18 ou mais novo).

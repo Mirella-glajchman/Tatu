@@ -51,5 +51,52 @@
     conds.forEach(function (c) { D.salvar('condicionantes', c); });
   }
 
-  raiz.TatuExemplo = { carregar: carregarExemplo };
+  /** Exemplo do módulo Financeiro: dois loteamentos fictícios com contratos e medições. */
+  function carregarFinanceiro() {
+    var a = D.salvar('empreendimentos', {
+      nome: 'Loteamento Jardim das Águas (exemplo)', municipio: 'Goiânia', uf: 'GO', atividade: 'Parcelamento do solo urbano',
+      vgv: 180000000, cffCaucionado: 22000000, cffDesembolsado: '', area: 420000, observacoes: 'Exemplo fictício.'
+    });
+    var b = D.salvar('empreendimentos', {
+      nome: 'Residencial Vale Verde (exemplo)', municipio: 'Anápolis', uf: 'GO', atividade: 'Parcelamento do solo urbano',
+      vgv: 95000000, cffCaucionado: 12500000, cffDesembolsado: 11800000, area: 210000, observacoes: 'Exemplo fictício.'
+    });
+    var ano = new Date().getFullYear();
+    function data(mesesAtras) {
+      var d = new Date(); d.setDate(10); d.setMonth(d.getMonth() - mesesAtras);
+      return R.escreverData(d);
+    }
+    var contratos = [
+      [a, '001/' + (ano - 1), 'Fauna Viva Consultoria', 'Monitoramento de fauna', 'LI', 'campanha', 4, 92000, 14, 'vigente'],
+      [a, '014/' + ano, 'Fauna Viva Consultoria', 'Monitoramento de fauna', 'Obra', 'campanha', 6, 147000, 6, 'vigente'],
+      [b, '022/' + (ano - 1), 'BioCampo Ambiental', 'Monitoramento de fauna', 'Obra', 'campanha', 4, 104000, 12, 'encerrado'],
+      [a, '003/' + (ano - 1), 'Verde Corte Florestal', 'Supressão vegetal', 'Obra', 'ha', 38, 285000, 11, 'vigente'],
+      [b, '019/' + (ano - 1), 'Mata Nativa Serviços', 'Supressão vegetal', 'Obra', 'ha', 15, 127500, 13, 'encerrado'],
+      [a, '008/' + ano, 'Raiz Forte Recuperação', 'Recuperação de áreas degradadas (PRAD)', 'Pós-obra', 'm²', 25000, 212500, 3, 'vigente'],
+      [b, '030/' + ano, 'Raiz Forte Recuperação', 'Recuperação de áreas degradadas (PRAD)', 'Pós-obra', 'm²', 12000, 96000, 2, 'em_contratacao'],
+      [a, '005/' + (ano - 1), 'Gestão Eco Engenharia', 'Gestão ambiental de obra', 'Obra', 'mês', 18, 324000, 10, 'vigente'],
+      [b, '021/' + (ano - 1), 'Gestão Eco Engenharia', 'Gestão ambiental de obra', 'Obra', 'mês', 12, 198000, 12, 'vigente'],
+      [a, '002/' + (ano - 2), 'Estudos Cerrado Ltda.', 'Estudos e projetos', 'LP', 'verba (valor global)', '', 186000, 26, 'encerrado'],
+      [b, '017/' + (ano - 2), 'Estudos Cerrado Ltda.', 'Estudos e projetos', 'LP', 'verba (valor global)', '', 142000, 24, 'encerrado'],
+      [a, '011/' + ano, 'Hidro Análises', 'Monitoramento de recursos hídricos', 'LO', 'campanha', 8, 52000, 4, 'vigente']
+    ];
+    contratos.forEach(function (x, i) {
+      var c = D.salvar('contratos', {
+        empreendimentoId: x[0].id, numero: x[1], fornecedor: x[2], programa: x[3], fase: x[4], unidade: x[5],
+        quantidade: x[6], valor: x[7], inicio: data(x[8]), status: x[9], objeto: x[3] + ' - ' + x[0].nome
+      });
+      // Medições mensais fictícias: avança mais nos contratos antigos.
+      var parcelas = x[9] === 'encerrado' ? 4 : x[9] === 'em_contratacao' ? 0 : Math.min(4, Math.max(1, Math.floor(x[8] / 4)));
+      var qtdParcela = x[6] ? x[6] / 4 : '';
+      for (var p = 0; p < parcelas; p++) {
+        D.salvar('medicoes', {
+          contratoId: c.id, numero: String(p + 1), data: data(Math.max(0, x[8] - (p + 1) * 3)),
+          quantidade: qtdParcela, valor: Math.round(x[7] / 4 * 100) / 100,
+          situacao: p < parcelas - 1 || x[9] === 'encerrado' ? 'paga' : (i % 2 ? 'aprovada' : 'em_analise')
+        });
+      }
+    });
+  }
+
+  raiz.TatuExemplo = { carregar: carregarExemplo, carregarFinanceiro: carregarFinanceiro };
 })(this);
