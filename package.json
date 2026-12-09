@@ -1,0 +1,10 @@
+{
+  "name": "tatu",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TATU - gestão ambiental de empreendimentos: licenças, condicionantes, prazos e entregas",
+  "scripts": {
+    "test": "node --test testes/*.test.js",
+    "start": "npx --yes http-server -p 8080 -c-1 ."
+  }
+}

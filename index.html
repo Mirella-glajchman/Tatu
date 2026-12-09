@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TATU · Gestão ambiental de empreendimentos</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="#/painel"><span class="logo">TATU</span><span class="sub">Gestão ambiental de empreendimentos</span></a>
+    <nav>
+      <a href="#/painel">Painel</a>
+      <a href="#/empreendimentos">Empreendimentos</a>
+      <a href="#/condicionantes">Condicionantes</a>
+      <a href="#/configuracoes">Configurações</a>
+    </nav>
+  </header>
+  <main id="conteudo"></main>
+  <footer class="rodape">TATU · versão 0.1 · os dados ficam salvos neste navegador</footer>
+
+  <dialog id="janela"></dialog>
+  <div id="aviso" class="aviso" role="status" hidden></div>
+  <datalist id="lista-orgaos"></datalist>
+  <datalist id="lista-responsaveis"></datalist>
+
+  <script src="js/regras.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/exemplo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
