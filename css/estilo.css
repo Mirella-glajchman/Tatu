@@ -153,3 +153,23 @@ table.numeros tr:has(+ tr.detalhe) td { border-bottom: none; }
 @media (max-width: 640px) {
   .barra-linha { grid-template-columns: 1fr; gap: .3rem; }
 }
+.duas-colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 0 1.2rem; }
+.duas-colunas .barra-linha { grid-template-columns: minmax(120px, 200px) 1fr; }
+.colunas { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: .4rem; height: 220px; align-items: end; }
+.coluna-mes { display: flex; flex-direction: column; align-items: center; height: 100%; gap: .3rem; min-width: 0; }
+.coluna-mes .pilha { flex: 1; width: 100%; max-width: 44px; display: flex; flex-direction: column; justify-content: flex-end; }
+.coluna-mes .pilha i { display: block; width: 100%; }
+.coluna-mes .pilha i:first-child { border-radius: 4px 4px 0 0; }
+.coluna-mes b { font-size: .72rem; font-weight: 500; color: var(--discreto); white-space: nowrap; }
+.coluna-mes.atual b { color: var(--verde-escuro); font-weight: 700; }
+.b-pago { background: var(--verde); }
+.b-prev { background: #f3c77a; }
+.legenda i.b-pago, .legenda i.b-prev { height: 12px; }
+.aviso-linha { background: #fef0c7; color: var(--amarelo); border-radius: 6px; padding: .5rem .8rem; font-size: .9rem; }
+@media (max-width: 640px) {
+  .colunas { gap: .15rem; height: 180px; }
+  .coluna-mes b { font-size: .6rem; writing-mode: vertical-rl; transform: rotate(180deg); }
+}
+.filtros label { max-width: 100%; min-width: 0; }
+.filtros select { max-width: 100%; }
+@media (max-width: 640px) { .filtros label { flex: 1 1 100%; } }

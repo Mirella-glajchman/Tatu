@@ -9,10 +9,10 @@
   'use strict';
 
   var CHAVE = 'tatu:dados:v1';
-  var COLECOES = ['empreendimentos', 'licencas', 'condicionantes', 'contratos', 'medicoes'];
+  var COLECOES = ['empreendimentos', 'licencas', 'condicionantes', 'contratos', 'medicoes', 'despesas', 'compensacoes'];
 
   function vazio() {
-    return { versao: 1, config: {}, empreendimentos: [], licencas: [], condicionantes: [], contratos: [], medicoes: [] };
+    return { versao: 1, config: {}, empreendimentos: [], licencas: [], condicionantes: [], contratos: [], medicoes: [], despesas: [], compensacoes: [] };
   }
 
   function carregar() {
@@ -83,13 +83,20 @@
     }
     if (colecao === 'empreendimentos') {
       listar('contratos', { empreendimentoId: id }).forEach(function (c) { excluir('contratos', c.id); });
+      listar('compensacoes', { empreendimentoId: id }).forEach(function (c) { excluir('compensacoes', c.id); });
+      estado.despesas = estado.despesas.filter(function (d) { return d.empreendimentoId !== id; });
+    }
+    if (colecao === 'compensacoes') {
+      estado.despesas = estado.despesas.filter(function (d) { return d.compensacaoId !== id; });
     }
     if (colecao === 'contratos') {
       estado.medicoes = estado.medicoes.filter(function (m) { return m.contratoId !== id; });
     }
     if (colecao === 'licencas' || colecao === 'condicionantes') {
       var campo = colecao === 'licencas' ? 'licencaId' : 'condicionanteId';
-      estado.contratos.forEach(function (c) { if (c[campo] === id) c[campo] = ''; });
+      ['contratos', 'despesas', 'compensacoes'].forEach(function (col) {
+        estado[col].forEach(function (c) { if (c[campo] === id) c[campo] = ''; });
+      });
     }
     if (colecao === 'licencas') {
       estado.condicionantes = estado.condicionantes.filter(function (c) { return c.licencaId !== id; });

@@ -14,18 +14,23 @@ Sistema para acompanhar **licenças ambientais, condicionantes, prazos e entrega
 - **Lista de condicionantes** com filtros por situação, empreendimento e responsável.
 - **Cópia de segurança**: baixar e restaurar todos os dados em um arquivo.
 
-### Financeiro do meio ambiente (versão 0.2)
+### Financeiro do meio ambiente (versão 0.3)
 
-Não repete o orçamento geral da empresa (que fica no app de Orçamento). Aqui ficam só os custos ambientais:
+Não repete o orçamento geral da empresa (que fica no app de Orçamento). Aqui ficam todos os custos ambientais do empreendimento:
 
-- **Contratos e medições**: fornecedor, programa, fase (LP, LI, LO, obra, pós-obra), unidade, quantidade, valor;
-  ligação opcional à licença ou condicionante atendida; medições com situação (em análise, aprovada, paga) e saldo a medir.
-- **Gasto por programa e por fase**: contratado × medido.
-- **Indicadores de custo**: R$/campanha, R$/ha, R$/m², R$/mês… por programa, com média ponderada, média, mínimo e máximo,
-  para orientar novas contratações.
-- **Custo ambiental sobre VGV e CFF**: por empreendimento, % do VGV, % do CFF caucionado e, se informado,
-  % do CFF desembolsado; custo por m².
-- **Importação de planilha** (CSV ou células coladas do Excel) de contratos e de medições.
+- **Classificação de todo custo** por empreendimento, **natureza da despesa** (taxa, publicação, estudos, condicionante,
+  programa ambiental de obra, compensação ambiental/florestal, emergência, multa, gestão), **ato autorizativo** do DF
+  (Consulta Prévia, LP, LI, LO, LAS, corretivo, AA, ASV, corte de árvores, fauna, PRAD, UC, outorga Adasa, renovação, dispensa…),
+  **fase** (planejamento/LP, instalação e obra/LI, operação e pós-obra/LO) e **programa ambiental**.
+- **Contratos e medições**: previsão de medições (gerada em parcelas), e cada medição passa por
+  prevista › medida › liberada › nota fiscal › paga. O pagamento abate o saldo devedor.
+- **Taxas e despesas avulsas**: taxas do Brasília Ambiental, publicações no DODF e jornal, multas, emergências.
+- **Compensações ambientais e florestais** (TCCA, TCCF, TCA…): valor original, data-base, índice, valor corrigido,
+  forma de cumprimento, parcelas e pagamentos. Entram no custo ambiental do empreendimento.
+- **Visão geral**: custo total, pago, saldo a pagar, desembolso mês a mês (pago × previsto), custos por natureza,
+  ato, fase e programa, custo sobre VGV / CFF caucionado / CFF desembolsado / m² e detalhamento.
+- **Indicadores de custo**: R$/campanha, R$/ha, R$/m², R$/mês por programa (média ponderada, média, mínimo, máximo).
+- **Importação** de contratos, medições e despesas colando células do Excel ou por CSV.
 
 ## Como abrir
 
