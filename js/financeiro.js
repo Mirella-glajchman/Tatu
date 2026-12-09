@@ -926,7 +926,7 @@
       if (!arq) return;
       arq.arrayBuffer().then(function (buf) {
         var t = new TextDecoder('utf-8').decode(buf);
-        if (t.indexOf('�') >= 0) t = new TextDecoder('windows-1252').decode(buf); // CSV antigo do Excel
+        if (t.indexOf('\uFFFD') >= 0) t = new TextDecoder('windows-1252').decode(buf); // CSV antigo do Excel
         analisar(t);
       });
     };
